@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>POS Pro — Clothing Showroom POS</title>
+
+<!-- PWA manifest + icons (installs as an app on Android / iOS / desktop) -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0d9488">
+<meta name="application-name" content="POS Pro">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="POS Pro">
+<link rel="apple-touch-icon" href="https://ik.imagekit.io/imran29/1795113338483.jpg">
+<link rel="icon" type="image/jpeg" href="https://ik.imagekit.io/imran29/1795113338483.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: { fontFamily: { sans: ['Hind Siliguri', 'system-ui', 'sans-serif'] } } }
+}
+</script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+<div id="app"></div>
+<script type="module" src="/src/app.js"></script>
+<script>
+// Register the service worker so the app can be installed as a PWA
+// and load its shell instantly on repeat visits.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
